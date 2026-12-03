@@ -3,35 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sci-Plex UMAP</title>
-<style>
-  body { margin: 0; padding: 12px 16px; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #111; }
-  #controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; }
-  label { display: inline-flex; align-items: center; gap: 6px; }
-  select { font: inherit; padding: 2px 4px; max-width: 260px; }
-  #umap { width: 100%; height: calc(100vh - 90px); min-height: 420px; }
-  #count { color: #555; }
-</style>
+<title>sci-Plex Explorer v1</title>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<div id="controls">
-  <label>Color by
-    <select id="colorBy">
-      <option value="cell_line">Cell line</option>
-      <option value="compound">Compound</option>
-      <option value="dose">Dose</option>
-    </select>
-  </label>
-  <label>Cell line <select id="fCellLine"></select></label>
-  <label>Compound <select id="fCompound"></select></label>
-  <label>Dose <select id="fDose"></select></label>
-  <label><input type="checkbox" id="showVehicle" checked> Show vehicle (control)</label>
-  <span id="count"></span>
-</div>
-<div id="umap"></div>
+<main id="app">
+  <header class="page-header">
+    <h1>sci-Plex Explorer</h1>
+  </header>
 
+  <div class="workspace">
+    <section class="card comparison" aria-labelledby="comparisonHeading">
+      <h2 id="comparisonHeading">Comparison</h2>
+      <div id="controls">
+        <label>Cell line <select id="fCellLine"></select></label>
+        <label>Compound <select id="fCompound"></select></label>
+        <label>Dose <select id="fDose"></select></label>
+        <button id="addCondition" type="button" disabled>Add selected condition</button>
+        <label class="checkbox"><input type="checkbox" id="showVehicle" checked> Show vehicle (control)</label>
+      </div>
+      <div id="conditions" aria-label="Added conditions"></div>
+      <button id="clearConditions" type="button" disabled>Clear comparison</button>
+    </section>
+
+    <section class="card chart" aria-labelledby="umapHeading">
+      <header class="chart-header">
+        <h2 id="umapHeading">Single-cell UMAP</h2>
+        <div class="chart-controls">
+          <label class="color-control">Color by
+            <select id="colorBy">
+              <option value="cell_line">Cell line</option>
+              <option value="compound">Compound</option>
+              <option value="dose">Dose</option>
+              <option value="gene">Gene</option>
+              <option value="condition" disabled>Added condition</option>
+            </select>
+          </label>
+          <select id="comparisonLayout" aria-label="Comparison layout" hidden disabled>
+            <option value="overlay">Overlay</option>
+            <option value="side">Side by side</option>
+          </select>
+          <fieldset id="layoutOptions" class="layout-options" aria-label="Comparison layout" disabled>
+            <label><input type="radio" name="layout" value="overlay" checked><span>Overlay</span></label>
+            <label><input type="radio" name="layout" value="side"><span>Side by side</span></label>
+          </fieldset>
+        </div>
+      </header>
+      <div id="count"></div>
+      <div id="umap"></div>
+    </section>
+  </div>
+
+  <section id="p-matrix" class="card" aria-labelledby="matrixHeading">
+    <div id="geneRow">
+      <h2 id="matrixHeading">Dose × gene</h2>
+      <label>Gene
+        <input id="geneInput" list="geneList" autocomplete="off" spellcheck="false" aria-label="Gene">
+      </label>
+      <datalist id="geneList"></datalist>
+      <button id="geneBtn" type="button">Search</button>
+      <span id="matrixTitle"></span>
+      <span id="geneMsg"></span>
+    </div>
+    <div class="scroll"><div id="matrix"></div></div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+  (() => {
+    const layout = document.getElementById('comparisonLayout');
+    const options = document.getElementById('layoutOptions');
+    new MutationObserver(() => { options.disabled = layout.disabled; })
+      .observe(layout, { attributes: true, attributeFilter: ['disabled'] });
+    options.addEventListener('change', event => {
+      layout.value = event.target.value;
+      layout.dispatchEvent(new Event('change'));
+    });
+  })();
+</script>
 <script src="lib/plotly-2.35.2.min.js"></script>
-<script src="data/cells.js"></script>
-<script src="app.js"></script>
+<script src="data/data.js?v=1"></script>
+<script src="data/cells.js?v=1"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

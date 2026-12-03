@@ -1,0 +1,19 @@
+# raw data and large inputs (not stored in the repository)
+raw/
+*.h5ad
+*.RDS
+*.rds
+*.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/

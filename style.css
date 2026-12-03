@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light;
+  --ink: #111c31;
+  --muted: #536276;
+  --border: #cbd4e0;
+  --panel: #fff;
+  --surface: #f7f9fc;
+  --accent: #064095;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #edf2f8;
+  color: var(--ink);
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+#app {
+  max-width: 1760px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 0 clamp(12px, 2vw, 28px) 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-header {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -0.025em; }
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(235px, 282px) minmax(0, 1fr);
+  gap: 14px;
+  flex: 1 0 auto;
+}
+
+.card {
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.comparison h2 { margin-bottom: 12px; }
+#controls { display: grid; gap: 9px; }
+#controls label { display: grid; gap: 3px; font-weight: 600; }
+#controls .checkbox { display: flex; align-items: center; gap: 7px; font-weight: 400; }
+
+button, input, select { font: inherit; }
+
+select, #geneInput {
+  min-width: 0;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#controls select { width: 100%; }
+input[type="checkbox"] { accent-color: var(--accent); }
+
+button {
+  padding: 5px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover { background: #e9eff8; }
+
+#addCondition, #geneBtn {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+#addCondition:not(:disabled):hover, #geneBtn:hover { background: #08347a; }
+
+button:disabled, select:disabled { cursor: default; opacity: 0.58; }
+
+button:focus-visible, input:focus-visible, select:focus-visible,
+.layout-options input:focus-visible + span {
+  outline: 2px solid #236cbd;
+  outline-offset: 2px;
+}
+
+#conditions:not(:empty) {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+#conditions button { text-align: left; overflow-wrap: anywhere; }
+
+.condition-swatch {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+}
+
+#clearConditions {
+  margin-top: 7px;
+  padding: 3px 0;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#clearConditions:disabled { display: none; }
+#clearConditions:not(:disabled):hover { background: transparent; color: #08347a; }
+
+.chart { display: flex; flex-direction: column; }
+.chart-header, .chart-controls, .color-control, #geneRow, #geneRow label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-header { justify-content: space-between; flex-wrap: wrap; }
+.chart-controls { flex-wrap: wrap; }
+.color-control { white-space: nowrap; }
+.color-control select { max-width: 150px; }
+
+.layout-options {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 2px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.layout-options label { position: relative; cursor: pointer; }
+.layout-options span { display: block; padding: 4px 10px; border-radius: 5px; white-space: nowrap; }
+
+.layout-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.layout-options input:checked + span { color: #fff; background: var(--accent); }
+.layout-options:disabled { opacity: 0.58; }
+.layout-options:disabled label { cursor: default; }
+
+#count {
+  min-height: 1.4em;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#umap {
+  width: 100%;
+  min-height: clamp(340px, 47vh, 560px);
+  flex: 1 0 auto;
+}
+
+#geneRow { flex-wrap: wrap; }
+#geneRow h2 { margin-right: 8px; }
+#geneInput { width: 130px; }
+#geneMsg { color: #b3261e; font-size: 13px; }
+#matrixTitle { font-size: 13px; color: var(--muted); }
+.scroll { overflow-x: auto; }
+#matrix { height: 196px; min-width: 1150px; }
+
+#foot { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+#foot a { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  #controls { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  #addCondition { align-self: end; }
+  #umap { min-height: 360px; }
+}
