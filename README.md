@@ -18,6 +18,9 @@ Team: Yiyang Zhang, Jingyi Wang, Zihan Zhou, Xiaofeng Li
 
 - **Preprocessing:** Python with Scanpy and AnnData. The script reads our
   `.h5ad` file directly and writes one small data file for the browser.
+  - You can download the original h5ad file `sciplex3_pca_umap.h5ad` from this google drive link: https://drive.google.com/file/d/1isXvueufPFgCe8HElacJiqcsbHbQSwIm/view?usp=sharing.
+    - The data was downloaded from the https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4150378 and processed using the jupyter notebooks in the `data_preprocess` folder.
+  - The notebook  `data_preprocess/sciPlex3_combine.ipynb` combines these files into an AnnData object. Then `data_preprocess/sciPlex3_preprocess.ipynb` removes cells with fewer than 200 detected genes and genes detected in fewer than three cells, and selects 3,000 highly variable genes. Counts are normalized and log-transformed before computing 50 principal components, a 15-neighbor graph, and a 2D UMAP. The resulting `sciplex3_pca_umap.h5ad` supplies the coordinates and metadata.
 - **Visualization:** JavaScript with Plotly.js. Two linked plots; a selection
   in one updates the others.
 - **Deployment:** GitHub Pages. The site is static; nothing is computed at
